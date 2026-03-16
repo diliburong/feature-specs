@@ -76,6 +76,8 @@ If diagrams or external designs exist, incorporate them instead of paraphrasing 
 
 Start from architecture. The design should make the implementation constraints explicit before requirements are derived.
 
+After generating or revising `design.md`, stop and ask the user to review it before continuing to `requirements.md`.
+
 Put `Workflow: Design-First` immediately below the main title in every generated markdown file for the spec.
 
 Strong sections include:
@@ -96,6 +98,8 @@ Make trade-offs explicit when they shape scope.
 
 After the design is coherent, derive only the behaviors that the validated design can actually support.
 
+Do not generate `requirements.md` until the user has reviewed the current `design.md`.
+
 Rules:
 
 - requirements must reflect the architecture, not wishful scope
@@ -106,9 +110,13 @@ Rules:
 
 This is where Design-First gains leverage: the resulting requirements should already be feasible.
 
+After generating or revising `requirements.md`, stop and ask the user to review it before continuing to `tasks.md`.
+
 ### 3. Create `tasks.md`
 
 Turn the design and derived requirements into executable work.
+
+Do not generate `tasks.md` until the user has reviewed the current `requirements.md`.
 
 Good task breakdowns:
 
@@ -119,14 +127,18 @@ Good task breakdowns:
 
 Keep requirement references inline and preserve optionality markers if the repo already uses them.
 
+After generating or revising `tasks.md`, stop and ask the user to review it instead of continuing with unrelated downstream edits by default.
+
 ## Failure Recovery
 
 If derived requirements do not match expectations:
 
 1. update the architecture first
 2. clarify missing capabilities or constraints
-3. regenerate `requirements.md`
-4. update `tasks.md` last
+3. ask the user to review the updated `design.md`
+4. regenerate `requirements.md` after approval
+5. ask the user to review the updated `requirements.md`
+6. update `tasks.md` last
 
 If the design is too generic:
 

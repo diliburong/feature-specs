@@ -10,10 +10,11 @@ __pycache__/
 *.pyc
 
 # Generated spec output
-/doc/spces/
+/.docs/specs/
 
 # Local temp files
 *.tmp
 *.swp
 
 .kiro
+tmp

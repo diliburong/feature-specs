@@ -15,14 +15,14 @@
 2. Use repo-local samples to match formatting, section naming, and detail level.
 3. If the two disagree, keep the workflow semantics from the docs and only borrow stylistic patterns from the samples.
 
-This repo intentionally writes generated specs to `./doc/spces`. Samples elsewhere in the repo are reference-only.
+This repo intentionally writes generated specs to `.docs/specs`. Samples elsewhere in the repo are reference-only.
 
 ## Folder Layout
 
 Feature specs live under a fixed output root:
 
 ```text
-./doc/spces/<slug>/
+.docs/specs/<slug>/
 ├── requirements.md
 ├── design.md
 └── tasks.md
@@ -46,7 +46,7 @@ Workflow: Design-First
 
 Rules:
 
-- Write new or updated generated specs under `./doc/spces`.
+- Write new or updated generated specs under `.docs/specs`.
 - Keep one feature per slug.
 - Keep one workflow per spec folder.
 - Put the `Workflow:` line immediately below the main title in each generated markdown file.
@@ -147,10 +147,16 @@ Do not force correctness properties for trivial copy changes or features with no
 
 ## Iteration Rules
 
+Review checkpoints apply to both workflows:
+
+- Generate or revise only one of `requirements.md`, `design.md`, or `tasks.md` per turn.
+- After writing a file, stop and ask the user to review that file.
+- Do not continue to the next file until the user approves the current one or requests edits.
+
 When a spec changes:
 
-- For Requirements-First: update requirements first, then regenerate/refine design, then update tasks.
-- For Design-First: update design first, then regenerate requirements, then update tasks.
+- For Requirements-First: update requirements first, wait for review, then regenerate/refine design, wait for review, then update tasks.
+- For Design-First: update design first, wait for review, then regenerate requirements, wait for review, then update tasks.
 
 If the user wants both workflows for the same project, split them into separate spec folders. A common pattern is:
 
@@ -163,7 +169,7 @@ This repository currently includes two concrete todo drag-and-drop samples outsi
 
 Observed patterns worth reusing:
 
-- Use the samples as references, but place generated output in `./doc/spces`.
+- Use the samples as references, but place generated output in `.docs/specs`.
 - `design.md` includes a `Correctness Properties` section.
 - `tasks.md` references requirements inline and uses optional starred sub-tasks.
 - Heading language follows the prompt language; structure stays stable even when the language changes.

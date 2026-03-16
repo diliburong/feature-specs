@@ -41,6 +41,8 @@ If the user already has requirements in another file, distill them rather than r
 
 Start from behavior. Use numbered requirements, each with a clear user story and acceptance criteria.
 
+After generating or revising `requirements.md`, stop and ask the user to review it before continuing to `design.md`.
+
 Minimal skeleton:
 
 ```markdown
@@ -77,6 +79,8 @@ Guidelines:
 
 Only after the requirements are coherent. The design should explain how to satisfy the accepted requirements.
 
+Do not generate `design.md` until the user has reviewed the current `requirements.md`.
+
 Expected content:
 
 - architecture and key components
@@ -89,9 +93,13 @@ Expected content:
 
 The design must answer "how do we implement these requirements?" without redefining the feature scope.
 
+After generating or revising `design.md`, stop and ask the user to review it before continuing to `tasks.md`.
+
 ### 3. Create `tasks.md`
 
 Generate executable tasks from the validated requirements and design.
+
+Do not generate `tasks.md` until the user has reviewed the current `design.md`.
 
 Task-writing rules:
 
@@ -121,14 +129,18 @@ Patterns seen in the repo-local Requirements-First sample:
 
 Use those patterns if they fit the feature. Do not add property-test tasks if the feature has no meaningful property to validate.
 
+After generating or revising `tasks.md`, stop and ask the user to review it instead of continuing with unrelated downstream edits by default.
+
 ## Failure Recovery
 
 If the design misses the intent:
 
 1. tighten the requirement wording
 2. add missing acceptance criteria or edge cases
-3. update `design.md`
-4. regenerate or edit `tasks.md` last
+3. ask the user to review the updated `requirements.md`
+4. update `design.md` after approval
+5. ask the user to review the updated `design.md`
+6. regenerate or edit `tasks.md` last
 
 If requirements become vague:
 
