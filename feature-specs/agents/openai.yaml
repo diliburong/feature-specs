@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Specs"
+  short_description: "Plan feature specs from product or design input"
+  default_prompt: "Use $feature-specs to create or refine a feature spec in this workspace."
