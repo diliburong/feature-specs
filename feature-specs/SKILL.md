@@ -1,6 +1,6 @@
 ---
 name: feature-specs
-description: Use when creating or revising feature specs under `.docs/specs`, choosing between Requirements-First and Design-First workflows, or drafting spec folders with `requirements.md`, `design.md`, `tasks.md`, EARS-style acceptance criteria, and correctness properties from a feature idea, existing requirements, or technical design.
+description: Use when creating feature specs under `.docs/specs` (choosing between Requirements-First and Design-First workflows), or revising existing specs within their established workflow. Generate spec folders with `requirements.md`, `design.md`, `tasks.md`, EARS-style acceptance criteria, and correctness properties from a feature idea, existing requirements, or technical design.
 ---
 
 # Feature Specs
