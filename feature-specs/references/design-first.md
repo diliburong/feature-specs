@@ -74,7 +74,7 @@ If diagrams or external designs exist, incorporate them instead of paraphrasing 
 
 ### 1. Create `design.md`
 
-Start from architecture. The design should make the implementation constraints explicit before requirements are derived.
+Start from `templates/design.md`. The design should make the implementation constraints explicit before requirements are derived.
 
 After generating or revising `design.md`, stop and ask the user to review it before continuing to `requirements.md`.
 
@@ -96,7 +96,7 @@ Make trade-offs explicit when they shape scope.
 
 ### 2. Derive `requirements.md`
 
-After the design is coherent, derive only the behaviors that the validated design can actually support.
+After the design is coherent, derive only the behaviors that the validated design can actually support. Start from `templates/requirements.md`.
 
 Do not generate `requirements.md` until the user has reviewed the current `design.md`.
 
@@ -114,7 +114,7 @@ After generating or revising `requirements.md`, stop and ask the user to review 
 
 ### 3. Create `tasks.md`
 
-Turn the design and derived requirements into executable work.
+Turn the design and derived requirements into executable work, starting from `templates/tasks.md`.
 
 Do not generate `tasks.md` until the user has reviewed the current `requirements.md`.
 

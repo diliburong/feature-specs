@@ -39,33 +39,11 @@ If the user already has requirements in another file, distill them rather than r
 
 ### 1. Create `requirements.md`
 
-Start from behavior. Use numbered requirements, each with a clear user story and acceptance criteria.
+Start from `templates/requirements.md`, then fill it with behavior-specific content. Use numbered requirements, each with a clear user story and acceptance criteria.
 
 After generating or revising `requirements.md`, stop and ask the user to review it before continuing to `design.md`.
 
-Minimal skeleton:
-
-```markdown
-# Requirements Document
-
-Workflow: Requirements-First
-
-## Introduction
-
-## Glossary
-
-## Requirements
-
-### Requirement 1: <capability>
-
-**User Story:** As a <role>, I want <goal>, so that <outcome>.
-
-#### Acceptance Criteria
-
-1. WHEN ...
-2. IF ...
-3. WHILE ...
-```
+The template already provides the baseline structure. Replace placeholders instead of rewriting the document shape.
 
 Guidelines:
 
@@ -77,7 +55,7 @@ Guidelines:
 
 ### 2. Create `design.md`
 
-Only after the requirements are coherent. The design should explain how to satisfy the accepted requirements.
+Only after the requirements are coherent. Start from `templates/design.md`. The design should explain how to satisfy the accepted requirements.
 
 Do not generate `design.md` until the user has reviewed the current `requirements.md`.
 
@@ -86,10 +64,11 @@ Expected content:
 - architecture and key components
 - component responsibilities and interfaces
 - data model implications
-- interaction or sequence diagrams where flow matters
+- interaction or sequence diagrams where flow matters (use mermaid where helpful)
 - error-handling strategy
 - correctness properties tied back to requirement IDs
 - testing strategy
+- dependencies when the feature introduces new libraries or services
 
 The design must answer "how do we implement these requirements?" without redefining the feature scope.
 
@@ -97,7 +76,7 @@ After generating or revising `design.md`, stop and ask the user to review it bef
 
 ### 3. Create `tasks.md`
 
-Generate executable tasks from the validated requirements and design.
+Generate executable tasks from the validated requirements and design, starting from `templates/tasks.md`.
 
 Do not generate `tasks.md` until the user has reviewed the current `design.md`.
 
@@ -109,7 +88,7 @@ Task-writing rules:
 - mark optional work explicitly
 - keep the `Workflow: Requirements-First` line unchanged across `requirements.md`, `design.md`, and `tasks.md`
 
-Match the local task style when possible:
+The template provides the default checklist structure. Match the style of already approved files in the same spec folder when possible:
 
 ```markdown
 - [ ] 1. Implement ...
@@ -121,7 +100,7 @@ Match the local task style when possible:
 
 ## File Shape Hints
 
-Patterns seen in the repo-local Requirements-First sample:
+Useful file shape hints:
 
 - `requirements.md` is the most detailed artifact
 - `design.md` contains `Correctness Properties`

@@ -4,18 +4,20 @@
 
 - Source priority
 - Folder layout
+- Templates
 - Cross-file conventions
 - Correctness guidance
 - Iteration rules
-- Repo-local observations
+- Current-spec consistency
 
 ## Source Priority
 
 1. Prefer the official workflow docs for workflow semantics and invariants.
-2. Use repo-local samples to match formatting, section naming, and detail level.
-3. If the two disagree, keep the workflow semantics from the docs and only borrow stylistic patterns from the samples.
+2. Use `templates/requirements.md`, `templates/design.md`, and `templates/tasks.md` for document shape, baseline headings, and section order.
+3. If the current `.docs/specs/<slug>/` folder already contains approved files, keep formatting, section naming, and terminology consistent with those files.
+4. If templates or existing local files disagree with the official workflow docs, keep the workflow semantics from the docs and only borrow stylistic patterns from the template or approved local files.
 
-This repo intentionally writes generated specs to `.docs/specs`. Samples elsewhere in the repo are reference-only.
+This repo intentionally writes generated specs to `.docs/specs`. Do not inspect unrelated sample spec folders unless the user explicitly asks.
 
 ## Folder Layout
 
@@ -28,7 +30,7 @@ Feature specs live under a fixed output root:
 └── tasks.md
 ```
 
-Record the workflow in a fixed place instead of using a sidecar config file:
+Record the workflow in every generated markdown file:
 
 ```markdown
 # <Document Title>
@@ -52,6 +54,21 @@ Rules:
 - Put the `Workflow:` line immediately below the main title in each generated markdown file.
 - Create a new slug instead of changing an existing spec from one workflow to the other.
 
+## Templates
+
+Use the built-in templates as the default starting point:
+
+- `templates/requirements.md`
+- `templates/design.md`
+- `templates/tasks.md`
+
+Rules:
+
+- Start each generated file from the matching template instead of drafting the structure from scratch.
+- Replace placeholders with feature-specific content before presenting the file to the user.
+- Remove sections only when they are not materially useful for the current feature.
+- Keep section ordering stable unless the user explicitly asks for a different structure.
+
 ## Cross-File Conventions
 
 ### `requirements.md`
@@ -74,7 +91,7 @@ Acceptance criteria should be specific enough to test directly.
 
 ### `design.md`
 
-Typical sections seen in the official docs and local samples:
+Typical sections from the official workflow docs:
 
 - Overview
 - Architecture
@@ -84,21 +101,47 @@ Typical sections seen in the official docs and local samples:
 - Error handling
 - Correctness properties
 - Testing strategy
+- Dependencies
+
+Use mermaid diagrams (`graph`, `sequenceDiagram`, etc.) for architecture and sequence flows when they help communicate structure or interactions. Include a Dependencies section when the feature introduces new libraries or services.
+
+When including Correctness Properties, start the section with Kiro's standard explanatory text (in italics) before listing individual properties. Only include this section when the feature has meaningful invariants worth property-based testing.
 
 Use the sections that materially help the feature. Do not add filler sections just to match a template.
 
 ### `tasks.md`
 
-Match the local style:
+Match the style of already approved files in the same spec folder when possible:
 
 - Start with an overview
 - Use numbered checkboxes
-- Break major tasks into small sub-tasks
+- Break major tasks into small sub-tasks using nested checkboxes
+- Order tasks by dependency: infrastructure and shared types first, then core behavior, then integration, then tests, then final checkpoints
+- When a task depends on an earlier task being completed, note the dependency in description or ordering
 - Cite requirement coverage inline, e.g. `_Requirements: 1.1, 1.2_`
-- Mark truly optional work as optional instead of mixing it into required tasks
-- Add checkpoint tasks only when they improve execution flow
+- Mark truly optional work with `*` after the checkbox, e.g. `- [ ]* 2.2 Optional sub-task`
+- Add checkpoint tasks (e.g. `Checkpoint — Ensure all tests pass`) at natural boundaries to verify progress before moving on
+- For property-test sub-tasks, include an annotation comment linking back to the spec slug and property, e.g. `// Feature: <slug>, Property N: <short description>`
+- End with a notes section when there are cross-cutting concerns, conventions, or caveats worth calling out
 
-The task list should be executable in order and easy to scan.
+The task list should be executable in dependency order and easy to scan.
+
+#### Task Execution
+
+During implementation, update checkbox markers in `tasks.md` to reflect progress:
+
+- `- [ ]` — pending (default when generated)
+- `- [-]` — in-progress
+- `- [x]` — completed
+- `- [~]` — skipped (for optional tasks that were not needed)
+
+Rules:
+
+- Mark a task `- [-]` when work begins; change it to `- [x]` when the task is done.
+- To skip an optional task, change `- [ ]*` to `- [~]*` and add a brief reason.
+- If a task is already implemented in the codebase, scan the code to verify, then mark it `- [x]` and append "(already exists)".
+- Mark checkpoint tasks `- [x]` after verification passes.
+- Only update status markers during execution. Do not add new tasks or change task descriptions without going through the normal spec revision flow.
 
 ## Traceability Rules
 
@@ -141,7 +184,7 @@ Useful structure:
 **Validates: Requirements ...**
 ```
 
-Keep properties in `design.md` if the repo follows the same pattern as the local examples. If the task plan calls for property tests, tie each test task back to both the property and the validated requirements.
+Keep properties in `design.md` when the template structure and the current feature both support meaningful invariants. If the task plan calls for property tests, tie each test task back to both the property and the validated requirements.
 
 Do not force correctness properties for trivial copy changes or features with no meaningful invariant.
 
@@ -163,20 +206,17 @@ If the user wants both workflows for the same project, split them into separate 
 1. Design-First to validate feasibility
 2. Requirements-First to drive broader feature delivery
 
-## Repo-Local Observations
+## Current-Spec Consistency
 
-This repository currently includes two concrete todo drag-and-drop samples outside the output root.
+When `.docs/specs/<slug>/` already contains approved files:
 
-Observed patterns worth reusing:
+- keep heading language aligned with those files
+- preserve their requirement numbering scheme
+- keep terminology and section names stable unless the user asks to refactor them
 
-- Use the samples as references, but place generated output in `.docs/specs`.
-- `design.md` includes a `Correctness Properties` section.
-- `tasks.md` references requirements inline and uses optional starred sub-tasks.
-- Heading language follows the prompt language; structure stays stable even when the language changes.
+When starting a new spec, match the language of the user's input:
+- If the user describes the feature in Chinese, use Chinese for all titles, headings, and content
+- If the user describes the feature in English, use English throughout
+- EARS keywords (WHEN, IF, WHILE, THE SYSTEM SHALL, THEN) always remain in English
 
-Observed differences that should not be overfit:
-
-- Exact placement of `DndProvider` differs between the two local samples.
-- Heading wording varies between Chinese and English.
-
-Copy the structure and traceability discipline, not every incidental implementation detail.
+Do not search unrelated sample specs elsewhere in the repository by default.
